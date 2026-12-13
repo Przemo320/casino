@@ -1,9 +1,3 @@
-.activation-layout {margin-block:36px}
-.activation-intro h1 {font-size:clamp(2rem,4vw,2.7rem);margin-bottom:26px}
-.activation-steps {display:grid;gap:13px;margin:0;padding:0;list-style:none}
-.activation-steps li {display:flex;align-items:start;gap:15px;padding:20px;border-radius:19px}
-.activation-steps strong {font-size:1.07rem;letter-spacing:-.02em}
-.activation-steps p {color:var(--muted);margin-top:4px;font-size:.91rem}
 .activation-card form>label:first-child {margin-top:0}
 .watch-code {font-size:clamp(1.3rem,4.4vw,1.8rem);font-weight:720;letter-spacing:.12em;text-align:center}
 .modes {display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:15px;background:#111;margin:22px 0}
@@ -13,10 +7,3 @@
 .modes input {position:absolute;inset:0;opacity:0;width:100%;margin:0}
 .password-details summary:hover {color:var(--accent)}
 .password-details {font-size:.86rem;color:#c5c5c5;margin-top:17px}
-@media(max-width:760px) {
-  .activation-layout {margin:25px auto;gap:0}
-  .activation-intro {display:contents}
-  .activation-intro h1 {font-size:1.8rem;margin-bottom:20px}
-  .activation-steps {order:3;margin-top:20px}
-  .activation-steps li {padding:15px}
-}

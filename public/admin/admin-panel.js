@@ -61,6 +61,8 @@ function showLogin(message = '') {
   byId('sessionNotice').hidden = true;
   byId('adminUser').hidden = true;
   byId('logoutBtn').hidden = true;
+  byId('adminTabs').hidden = true;
+  byId('entryNav').hidden = false;
   byId('adminPassword').value = '';
   byId('eventForm').reset();
   byId('rngForm').reset();
@@ -84,6 +86,8 @@ function showPanel(session) {
   byId('adminUser').textContent = session.username;
   byId('adminUser').hidden = false;
   byId('logoutBtn').hidden = false;
+  byId('adminTabs').hidden = false;
+  byId('entryNav').hidden = true;
   byId('adminPassword').value = '';
   clearTimeout(sessionTimer);
   sessionTimer = setTimeout(() => showLogin('Sesja wygasła. Zaloguj się ponownie.'),
@@ -361,7 +365,7 @@ function selectTab(name, load = true) {
     byId(key + 'Tab').tabIndex = selected ? 0 : -1;
     byId(key + 'Panel').hidden = !selected;
   }
-  byId('panelTitle').textContent = name === 'users' ? 'Użytkownicy' : 'Ustawienia serwera';
+  byId('panelTitle').textContent = name === 'users' ? 'Użytkownicy' : 'Gry i wydarzenia';
   if (name === 'users' && load && csrfToken) loadUsers();
 }
 
@@ -623,3 +627,13 @@ setInterval(updateCountdown, 1000);
 window.addEventListener('pageshow', event => { if (event.persisted) restoreSession(); });
 window.addEventListener('pagehide', () => showLogin());
 restoreSession();
+
+const dayFormat = new Intl.DateTimeFormat('pl-PL', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const timeFormat = new Intl.DateTimeFormat('pl-PL', {hour:'2-digit',minute:'2-digit'});
+function updateLocalTime() {
+  const now = new Date();
+  byId('dayLabel').textContent = dayFormat.format(now);
+  byId('localTime').textContent = timeFormat.format(now);
+  setTimeout(updateLocalTime, 60000 - Date.now() % 60000);
+}
+updateLocalTime();
