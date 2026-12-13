@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Respect Casino</title>
   <link rel="icon" type="image/png" href="/respectcasino.png">
-  <link rel="stylesheet" href="/assets/site.css">
-  <script src="/admin-assets/admin-panel.js" defer></script>
+  <link rel="stylesheet" href="/admin-assets/admin.css?v=4d80b779ce">
+  <script src="/admin-assets/admin-panel.js?v=253ac3ff02" defer></script>
   <script src="/ui.js" defer></script>
 </head>
 <body>
@@ -15,14 +15,14 @@
     <nav id="entryNav" aria-label="Nawigacja"><a href="/" class="site-nav-link" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8.7 11.6l2.2 2.2 4.7-5"/></svg>Panel admina</a><a href="/activate/" class="site-nav-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l1-4h6l1 4M8 18l1 4h6l1-4M12 9v3l2 1 M9 5h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/></svg>Aktywacja zegarka</a></nav><div id="adminTabs" class="panel-tabs" hidden role="tablist" aria-label="Zarządzanie serwerem">
         <button id="settingsTab" type="button" role="tab" aria-selected="true" aria-controls="settingsPanel" tabindex="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3 M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0 M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg>Gry i wydarzenia</button>
         <button id="usersTab" type="button" role="tab" aria-selected="false" aria-controls="usersPanel" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1 M6 7a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M17 4q6 3 0 7m1 3q4 1 4 6"/></svg>Użytkownicy</button>
-      </div><a class="watch-link" href="/activate/" title="Połącz zegarek" aria-label="Połącz zegarek"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l1-4h6l1 4M8 18l1 4h6l1-4M12 9v3l2 1 M9 5h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/></svg></a><button id="logoutBtn" class="button-quiet" type="button" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3H4v18h6M9 12h12m-5-5 5 5-5 5"/></svg>Wyloguj</button>
+      </div><button id="logoutBtn" class="button-quiet" type="button" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3H4v18h6M9 12h12m-5-5 5 5-5 5"/></svg>Wyloguj</button>
   </div></header>
 
   <p id="sessionNotice" class="session-notice" role="status">Sprawdzanie sesji…</p>
 
   <main>
     <section id="loginSection" class="login-wrap" hidden>
-<section class="activation-intro"><p class="eyebrow">Panel administratora</p><h1>Twoje kasyno</h1><ul class="activation-steps"><li><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3 M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0 M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg></i><div><strong>Ustawienia gier</strong><p>Dostosuj losowość dla każdej grupy gier.</p></div></li>
+<section class="activation-intro"><p class="eyebrow">Panel administratora</p><h1>Twoje kasyno</h1><ul role="list" class="activation-steps"><li><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3 M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0 M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg></i><div><strong>Ustawienia gier</strong><p>Dostosuj losowość dla każdej grupy gier.</p></div></li>
 <li><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v4H3z M5 12v9h14v-9M12 8v13 M12 8C1 8 5-4 12 8 19-4 23 8 12 8Z"/></svg></i><div><strong>Wydarzenia</strong><p>Zaplanuj bonusy i ustaw mnożnik wygranych.</p></div></li>
 <li><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1 M6 7a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M17 4q6 3 0 7m1 3q4 1 4 6"/></svg></i><div><strong>Konta graczy</strong><p>Sprawdź salda i historię rozgrywek.</p></div></li>
 </ul></section>
@@ -159,7 +159,7 @@
       </section>
     </div>
   </main>
-  <footer class="site-footer">Respect Casino <span>•</span> Wyłącznie wirtualne żetony</footer>
+  <footer class="site-footer">Respect Casino <span>•</span> Wyłącznie wirtualne żetony<a id="pairFooter" href="/activate/" hidden>Połącz zegarek</a></footer>
   <noscript><p class="session-notice">Włącz JavaScript, aby korzystać z panelu.</p></noscript>
 </body>
 </html>

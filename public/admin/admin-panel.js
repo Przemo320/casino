@@ -63,6 +63,7 @@ function showLogin(message = '') {
   byId('logoutBtn').hidden = true;
   byId('adminTabs').hidden = true;
   byId('entryNav').hidden = false;
+  byId('pairFooter').hidden = true;
   byId('adminPassword').value = '';
   byId('eventForm').reset();
   byId('rngForm').reset();
@@ -88,6 +89,7 @@ function showPanel(session) {
   byId('logoutBtn').hidden = false;
   byId('adminTabs').hidden = false;
   byId('entryNav').hidden = true;
+  byId('pairFooter').hidden = false;
   byId('adminPassword').value = '';
   clearTimeout(sessionTimer);
   sessionTimer = setTimeout(() => showLogin('Sesja wygasła. Zaloguj się ponownie.'),

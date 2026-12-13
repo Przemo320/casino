@@ -282,11 +282,12 @@ main {grid-template-columns:minmax(0,1fr)}
  .brand {gap:6px;font-size:16px}
  .brand img {width:34px}
 }
-.watch-link {display:grid;place-items:center;min-height:44px;width:44px;border:1px solid #505050;border-radius:14px}
-.watch-link:hover {color:var(--accent);border-color:currentColor}
-#adminTabs[hidden]+.watch-link {display:none}
-@media(max-width:425px){
- .bar:has(#logoutBtn:not([hidden])) {gap:6px}
- .bar:has(#logoutBtn:not([hidden])) .brand {font-size:15px;gap:6px}
- .watch-link {width:36px;border:0}
-}
+
+/* Kafelki i tytuł formularza mają ten sam układ na obu stronach. */
+.activation-steps {list-style:none;padding-inline-start:0}
+.activation-steps li {display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:15px}
+.activation-steps strong {display:block}
+.form-title i {font-style:normal}
+.site-footer a {text-decoration:underline;text-underline-offset:3px}
+.site-footer a:hover {color:var(--accent)}
+.site-footer {flex-wrap:wrap}
