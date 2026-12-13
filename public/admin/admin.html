@@ -4,61 +4,53 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Respect Casino</title>
-  <link rel="icon" type="image/x-icon" href="/ic_launcher_round.ico">
+  <link rel="icon" type="image/png" href="/respectcasino.png">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/admin-assets/admin-panel.js" defer></script>
+  <script src="/ui.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Casino Wear — strona główna">
-      <span class="brand-icon" aria-hidden="true">RC</span>
-      <span>RESPECT CASINO<small>PANEL SERWERA</small></span>
-    </a>
-    <nav aria-label="Nawigacja">
-      <a href="/" class="site-nav-link" aria-current="page">Panel admina</a>
-      <a href="/activate/" class="site-nav-link">Aktywacja zegarka</a>
-      <span id="adminUser" class="user-label" hidden></span>
-      <button id="logoutBtn" class="button-quiet" type="button" hidden>Wyloguj</button>
-    </nav>
-  </header>
+  <header class="site-header"><div class="bar">
+    <a class="brand" href="/"><img src="/respectcasino.png" alt="">Respect Casino</a>
+    <nav aria-label="Nawigacja"><a href="/" class="site-nav-link" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8.7 11.6l2.2 2.2 4.7-5"/></svg>Panel admina</a><a href="/activate/" class="site-nav-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l1-4h6l1 4M8 18l1 4h6l1-4M12 9v3l2 1 M9 5h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/></svg>Aktywacja zegarka</a></nav><span id="adminUser" class="user-label" hidden></span><button id="logoutBtn" class="button-quiet" type="button" hidden>Wyloguj</button>
+  </div></header>
 
   <p id="sessionNotice" class="session-notice" role="status">Sprawdzanie sesji…</p>
 
   <main>
     <section id="loginSection" class="login-wrap" hidden>
+<div class="showcase" aria-hidden="true">
+ <div class="watch"><div class="strap"></div><div class="side"></div>
+ <div class="bezel"><div class="dial"><div class="watchhead"><img src="/respectcasino.png" alt="">Respect Casino</div>
+ <div class="balance">10 000 $</div><div class="game"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v4H3z M5 12v9h14v-9M12 8v13 M12 8C1 8 5-4 12 8 19-4 23 8 12 8Z"/></svg></i><div>Wydarzenia<small>Bonusy i mnożniki</small></div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div><div class="game selected"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0 M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0 M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3m0-14-3 3M5 19l3-3"/></svg></i><div>Ruletka<small>Europejska · 37 pól</small></div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div><div class="game"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20v12H2zM5 10h2l-1 4m5-4h2l-1 4m5-4h2l-1 4"/></svg></i><div>Automat 777<small>Trzy bębny</small></div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div><div class="dots"><b></b><b></b><b></b><b></b><b></b></div></div></div></div></div>
       <div class="login-card">
-        <span class="eyebrow">DOSTĘP ADMINISTRATORA</span>
-        <h1>Zarządzaj<br>swoim kasynem.</h1>
-        <p class="muted">Zarządzaj grami, wydarzeniami i kontami graczy w jednym miejscu.</p>
+        <h1>Panel administratora</h1>
+        <p class="muted">Zaloguj się, aby zarządzać grami, wydarzeniami i kontami graczy.</p>
         <form id="loginForm">
-          <label for="adminUsername">Login administratora</label>
-          <input id="adminUsername" name="username" autocomplete="username" value="admin" maxlength="64" required>
-          <label for="adminPassword">Hasło</label>
-          <input id="adminPassword" name="password" type="password" autocomplete="current-password" maxlength="128" required>
-          <button id="loginBtn" type="submit" class="button-gold full-width">Zaloguj do panelu <span aria-hidden="true">→</span></button>
+          <label for="adminUsername">Login</label><div class="field"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg><input id="adminUsername" name="username" type="text" autocomplete="username" placeholder="Wpisz login" maxlength="64" required></div>
+          <label for="adminPassword">Hasło</label><div class="field"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 1 1 12 0v3 M5 10h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M12 15v2"/></svg><input id="adminPassword" name="password" type="password" autocomplete="current-password" placeholder="Wpisz hasło" maxlength="128" required><button class="reveal" type="button" aria-label="Pokaż hasło" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12 12 27 2 12Z M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg></button></div>
+          <button id="loginBtn" type="submit" class="button-gold full-width">Zaloguj się <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></button>
           <p id="loginStatus" class="form-status" role="status" aria-live="polite"></p>
         </form>
-        <div class="login-footer">Chcesz połączyć zegarek? <a href="/activate/">Przejdź do aktywacji</a></div>
+        <a class="shortcut" href="/activate/"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l1-4h6l1 4M8 18l1 4h6l1-4M12 9v3l2 1 M9 5h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/></svg></i><span>Połącz zegarek<small>Aktywacja konta gracza</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       </div>
-      <p class="login-note">Ustawienia serwera są dostępne wyłącznie dla administratora.</p>
     </section>
-
     <div id="adminPanel" class="dashboard" hidden>
       <div class="page-heading">
-        <div><span class="eyebrow">CENTRUM STEROWANIA</span><h1 id="panelTitle">Ustawienia serwera</h1></div>
+        <div><span class="eyebrow">PANEL ADMINISTRATORA</span><h1 id="panelTitle">Ustawienia serwera</h1></div>
         <span class="session-badge"><i aria-hidden="true"></i> Sesja administratora</span>
       </div>
       <p id="globalStatus" class="form-status" role="status" aria-live="polite"></p>
 
       <div class="panel-tabs" role="tablist" aria-label="Zarządzanie serwerem">
-        <button id="settingsTab" type="button" role="tab" aria-selected="true" aria-controls="settingsPanel" tabindex="0">Gry i wydarzenia</button>
-        <button id="usersTab" type="button" role="tab" aria-selected="false" aria-controls="usersPanel" tabindex="-1">Użytkownicy</button>
+        <button id="settingsTab" type="button" role="tab" aria-selected="true" aria-controls="settingsPanel" tabindex="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3 M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0 M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg>Gry i wydarzenia</button>
+        <button id="usersTab" type="button" role="tab" aria-selected="false" aria-controls="usersPanel" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1 M6 7a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M17 4q6 3 0 7m1 3q4 1 4 6"/></svg>Użytkownicy</button>
       </div>
 
       <div id="settingsPanel" role="tabpanel" aria-labelledby="settingsTab">
 
       <section class="event-summary" aria-label="Stan wydarzenia">
-        <div class="event-state-icon" aria-hidden="true">✦</div>
+        <div class="event-state-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v4H3z M5 12v9h14v-9M12 8v13 M12 8C1 8 5-4 12 8 19-4 23 8 12 8Z"/></svg></div>
         <div class="event-summary-copy">
           <span id="eventStateLabel" class="eyebrow">BRAK AKTYWNEGO WYDARZENIA</span>
           <h2 id="liveEventTitle">Przygotuj kolejne wydarzenie</h2>
@@ -73,15 +65,15 @@
 
       <div class="settings-grid">
         <section class="card rng-card">
-          <div class="section-number">01</div>
+          <div class="section-number"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3 M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0 M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg></div>
           <h2>Losowość gier</h2>
           <p class="muted">Ujemne wartości zwiększają przewagę kasyna. Dodatnie sprzyjają graczom.</p>
           <form id="rngForm">
-            <div class="slider-row"><label for="rngRoulette">Ruletka</label><output id="valRoulette" for="rngRoulette">0</output><input id="rngRoulette" type="range" min="-80" max="80" step="5" value="0"></div>
-            <div class="slider-row"><label for="rngSlots">Automat 777</label><output id="valSlots" for="rngSlots">0</output><input id="rngSlots" type="range" min="-80" max="80" step="5" value="0"></div>
-            <div class="slider-row"><label for="rngDice">Kości</label><output id="valDice" for="rngDice">0</output><input id="rngDice" type="range" min="-80" max="80" step="5" value="0"></div>
-            <div class="slider-row"><label for="rngCards">Karty</label><output id="valCards" for="rngCards">0</output><input id="rngCards" type="range" min="-80" max="80" step="5" value="0"></div>
-            <div class="slider-row"><label for="rngSpecial">Crash, Plinko, Miny i Koło</label><output id="valSpecial" for="rngSpecial">0</output><input id="rngSpecial" type="range" min="-80" max="80" step="5" value="0"></div>
+            <div class="slider-row"><label for="rngRoulette"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0 M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0 M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3m0-14-3 3M5 19l3-3"/></svg></i>Ruletka</label><output id="valRoulette" for="rngRoulette">0</output><input id="rngRoulette" type="range" min="-80" max="80" step="5" value="0"></div>
+            <div class="slider-row"><label for="rngSlots"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20v12H2zM5 10h2l-1 4m5-4h2l-1 4m5-4h2l-1 4"/></svg></i>Automat 777</label><output id="valSlots" for="rngSlots">0</output><input id="rngSlots" type="range" min="-80" max="80" step="5" value="0"></div>
+            <div class="slider-row"><label for="rngDice"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3Z M8 8h.1m7.9 0h.1M12 12h.1M8 16h.1m7.9 0h.1"/></svg></i>Kości</label><output id="valDice" for="rngDice">0</output><input id="rngDice" type="range" min="-80" max="80" step="5" value="0"></div>
+            <div class="slider-row"><label for="rngCards"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h12v18H7z M3 6v12M13 8l3 4-3 4-3-4z"/></svg></i>Karty</label><output id="valCards" for="rngCards">0</output><input id="rngCards" type="range" min="-80" max="80" step="5" value="0"></div>
+            <div class="slider-row"><label for="rngSpecial"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></svg></i>Crash, Plinko, Miny i Koło</label><output id="valSpecial" for="rngSpecial">0</output><input id="rngSpecial" type="range" min="-80" max="80" step="5" value="0"></div>
             <div class="range-legend"><span>Przewaga kasyna</span><span>Szczęście gracza</span></div>
             <button id="saveRngBtn" type="submit" class="button-gold full-width">Zapisz losowość</button>
             <p id="rngStatus" class="form-status" role="status" aria-live="polite"></p>
@@ -89,7 +81,7 @@
         </section>
 
         <section class="card event-card">
-          <div class="section-number">02</div>
+          <div class="section-number"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v4H3z M5 12v9h14v-9M12 8v13 M12 8C1 8 5-4 12 8 19-4 23 8 12 8Z"/></svg></div>
           <h2>Wydarzenie i plakat</h2>
           <p class="muted">Ustaw bonusy i wybierz obraz, który zobaczą gracze na zegarkach.</p>
           <form id="eventForm">
@@ -168,7 +160,7 @@
       </section>
     </div>
   </main>
-  <footer class="site-footer">RESPECT CASINO<span>•</span> Panel serwera i aktywacja zegarka</footer>
+  <footer class="site-footer">Respect Casino <span>•</span> Wyłącznie wirtualne żetony</footer>
   <noscript><p class="session-notice">Włącz JavaScript, aby korzystać z panelu.</p></noscript>
 </body>
 </html>

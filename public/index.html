@@ -4,49 +4,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Respect Casino</title>
-  <link rel="icon" type="image/x-icon" href="/ic_launcher_round.ico">
+  <link rel="icon" type="image/png" href="/respectcasino.png">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/activate/style.css">
   <script src="/activate/activate.js" defer></script>
+  <script src="/ui.js" defer></script>
 </head>
 <body class="activation-page">
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="Casino Wear — strona główna"><span class="brand-icon" aria-hidden="true">RC</span><span>RESPECT CASINO<small>PANEL SERWERA</small></span></a>
-    <nav aria-label="Nawigacja"><a href="/" class="site-nav-link">Panel admina</a><a href="/activate/" class="site-nav-link" aria-current="page">Aktywacja zegarka</a></nav>
-  </header>
+  <header class="site-header"><div class="bar">
+    <a class="brand" href="/"><img src="/respectcasino.png" alt="">Respect Casino</a>
+    <nav aria-label="Nawigacja"><a href="/" class="site-nav-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8.7 11.6l2.2 2.2 4.7-5"/></svg>Panel admina</a><a href="/activate/" class="site-nav-link" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l1-4h6l1 4M8 18l1 4h6l1-4M12 9v3l2 1 M9 5h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/></svg>Aktywacja zegarka</a></nav>
+  </div></header>
   <main class="activation-layout">
     <section class="activation-intro">
-      <span class="eyebrow">TWOJE KONTO · TWÓJ ZEGAREK</span>
-      <h1>Połącz zegarek.<br> <span>Wróć do gry.</span></h1>
-      <p class="muted">Zaloguj swoje konto lub utwórz nowe i zatwierdź kod z ekranu zegarka.</p>
+      <div class="eyebrow">WEAR OS</div>
+      <h1>Połącz zegarek</h1>
       <ol class="activation-steps">
-        <li><span>01</span><div><strong>Otwórz aplikację</strong><p>Na zegarku wybierz połączenie z kontem.</p></div></li>
-        <li><span>02</span><div><strong>Wpisz kod</strong><p>Przepisz 8 znaków do formularza obok.</p></div></li>
-        <li><span>03</span><div><strong>Zatwierdź zegarek</strong><p>Po połączeniu możesz wrócić do menu gier.</p></div></li>
+        <li><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l1-4h6l1 4M8 18l1 4h6l1-4M12 9v3l2 1 M9 5h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/></svg></i><div><strong>Otwórz Respect Casino</strong><p>Na zegarku przejdź do parowania. W trybie treningowym wyłącz „Trening” w ustawieniach.</p></div></li>
+        <li><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 1 1 12 0v3 M5 10h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M12 15v2"/></svg></i><div><strong>Przepisz kod</strong><p>Kod ma 8 znaków i jest ważny przez 10 minut. Po tym czasie wybierz „Nowy kod”.</p></div></li>
+        <li><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg></i><div><strong>Wybierz konto</strong><p>Zaloguj się lub utwórz konto. Po zatwierdzeniu zegarek otworzy menu gier.</p></div></li>
       </ol>
-      <a class="activation-back" href="/">← Przejdź do panelu administratora</a>
     </section>
-    <section class="card activation-card" aria-labelledby="activationTitle">
-      <div class="section-number">AKTYWACJA</div>
-      <h2 id="activationTitle">Połącz swój zegarek</h2>
-      <p class="muted">Kod znajdziesz na ekranie aplikacji Casino Wear.</p>
+    <section class="card activation-card" aria-label="Aktywacja zegarka">
       <form id="form">
         <label for="watchCode">Kod z zegarka</label>
-        <input id="watchCode" name="code" class="watch-code" placeholder="ABCD-EFGH" autocomplete="off" maxlength="9" required>
-        <label for="playerMode">Operacja</label>
-        <select id="playerMode" name="mode"><option value="login">Zaloguj istniejące konto</option><option value="register">Utwórz nowe konto</option></select>
-        <label for="playerNick">Nick gracza (3–12 znaków)</label>
-        <input id="playerNick" name="nick" autocomplete="username" maxlength="12" required>
-        <label for="playerPassword">Hasło</label>
-        <input id="playerPassword" name="password" type="password" autocomplete="current-password" maxlength="128" required>
-        <p class="field-hint">Dla nowego konta: co najmniej 10 znaków.</p>
-        <details class="password-details"><summary>Zmiana hasła istniejącego konta</summary><label for="playerNewPassword">Nowe hasło (opcjonalnie)</label><input id="playerNewPassword" name="newPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128"></details>
-        <button type="submit" class="button-gold full-width">Zatwierdź mój zegarek <span aria-hidden="true">→</span></button>
+        <input id="watchCode" name="code" class="watch-code" placeholder="ABCD-EFGH" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" pattern="[A-Z2-9]{4}-[A-Z2-9]{4}" required>
+        <div class="modes"><label><input type="radio" name="mode" value="login" checked>Logowanie</label><label><input type="radio" name="mode" value="register">Nowe konto</label></div>
+        <label for="playerNick">Nick gracza</label><div class="field"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg><input id="playerNick" name="nick" type="text" autocomplete="username" placeholder="Wpisz nick" maxlength="12" required></div>
+        <label for="playerPassword">Hasło</label><div class="field"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 1 1 12 0v3 M5 10h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M12 15v2"/></svg><input id="playerPassword" name="password" type="password" autocomplete="current-password" placeholder="Wpisz hasło" maxlength="128" required><button class="reveal" type="button" aria-label="Pokaż hasło" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12 12 27 2 12Z M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg></button></div>
+        <p id="newHint" class="field-hint" hidden>Nick od 3 do 12 znaków (A–Z, 0–9, _). Hasło musi mieć co najmniej 10 znaków.</p>
+        <details class="password-details"><summary>Zmień hasło przy logowaniu</summary><label for="playerNewPassword">Nowe hasło (opcjonalnie)</label><input id="playerNewPassword" name="newPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128"></details>
+        <button type="submit" class="button-gold full-width">Połącz zegarek <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg></button>
         <p id="status" class="form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
   </main>
-  <footer class="site-footer">RESPECT CASINO<span>•</span> Panel serwera i aktywacja zegarka</footer>
+  <footer class="site-footer">Respect Casino <span>•</span> Wyłącznie wirtualne żetony</footer>
   <noscript><p class="session-notice">Włącz JavaScript, aby połączyć zegarek.</p></noscript>
 </body>
 </html>

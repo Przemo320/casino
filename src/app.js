@@ -133,7 +133,7 @@ function createApp(pool, options = {}) {
     message: { error: 'Za dużo prób. Spróbuj później.' }
   });
 
-  app.get('/ping', (_, res) => res.type('text/plain').send('OK'));
+  app.get('/ping', (_, res) => res.set('Cache-Control', 'no-store').type('text/plain').send('OK'));
   const publicDirectory = path.join(__dirname, '../public');
   
   app.use(express.static(publicDirectory, { index: false }));

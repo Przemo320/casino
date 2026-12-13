@@ -26,7 +26,7 @@ let historyPages = 1;
 let userBusy = false;
 const MAX_GIF_BYTES = 1100000;
 
-function status(id, message, error = false) {
+function showStatus(id, message, error = false) {
   const element = byId(id);
   element.textContent = message;
   element.classList.toggle('error', error);
@@ -67,10 +67,10 @@ function showLogin(message = '') {
   renderRng({});
   posterPreview();
   updateEventButtons();
-  status('globalStatus', '');
-  status('eventStatus', '');
-  status('rngStatus', '');
-  status('loginStatus', message, Boolean(message));
+  showStatus('globalStatus', '');
+  showStatus('eventStatus', '');
+  showStatus('rngStatus', '');
+  showStatus('loginStatus', message, Boolean(message));
 }
 
 function showPanel(session) {
@@ -118,6 +118,7 @@ function renderRng(rng) {
   for (const [inputId, outputId, key] of sliders) {
     byId(inputId).value = String(rng[key] || 0);
     const value = Number(byId(inputId).value);
+    byId(inputId).style.setProperty('--progress', (value + 80) / 1.6 + '%');
     byId(outputId).textContent = value > 0 ? '+' + value : String(value);
   }
 }
@@ -168,7 +169,7 @@ async function restoreSession() {
   } catch (error) {
     if (error.stale) return;
     if (error.status === 401) showLogin();
-    else if (csrfToken) status('globalStatus', error.message, true);
+    else if (csrfToken) showStatus('globalStatus', error.message, true);
     else showLogin('Nie udało się połączyć z panelem. Spróbuj się zalogować.');
   }
 }
@@ -177,7 +178,7 @@ byId('loginForm').addEventListener('submit', async event => {
   event.preventDefault();
   const button = byId('loginBtn');
   button.disabled = true;
-  status('loginStatus', 'Logowanie…');
+  showStatus('loginStatus', 'Logowanie…');
   try {
     const session = await request('/api/admin/login', {
       method: 'POST', allowUnauthorized: true,
@@ -185,13 +186,13 @@ byId('loginForm').addEventListener('submit', async event => {
     });
     showPanel(session);
     await loadConfig();
-    status('loginStatus', '');
+    showStatus('loginStatus', '');
   } catch (error) {
     if (error.stale) return;
-    if (csrfToken) status('globalStatus', error.message, true);
+    if (csrfToken) showStatus('globalStatus', error.message, true);
     else {
       byId('adminPassword').value = '';
-      status('loginStatus', error.message, true);
+      showStatus('loginStatus', error.message, true);
     }
   } finally { button.disabled = false; }
 });
@@ -202,13 +203,14 @@ byId('logoutBtn').addEventListener('click', async () => {
     await request('/api/admin/logout', { method: 'POST', body: {} });
     showLogin();
   } catch (error) {
-    if (error.status !== 401) status('globalStatus', error.message, true);
+    if (error.status !== 401) showStatus('globalStatus', error.message, true);
   } finally { byId('logoutBtn').disabled = false; }
 });
 
 for (const [inputId, outputId] of sliders) {
   byId(inputId).addEventListener('input', () => {
     const value = Number(byId(inputId).value);
+    byId(inputId).style.setProperty('--progress', (value + 80) / 1.6 + '%');
     byId(outputId).textContent = value > 0 ? '+' + value : String(value);
   });
 }
@@ -216,14 +218,14 @@ for (const [inputId, outputId] of sliders) {
 byId('rngForm').addEventListener('submit', async event => {
   event.preventDefault();
   byId('saveRngBtn').disabled = true;
-  status('rngStatus', 'Zapisywanie…');
+  showStatus('rngStatus', 'Zapisywanie…');
   try {
     const rngSettings = Object.fromEntries(sliders.map(([inputId, , key]) => [key, Number(byId(inputId).value)]));
     const saved = await request('/api/admin/config', { method: 'POST', body: { rngSettings } });
     renderRng(saved.rngSettings);
     renderSummary(saved.event);
-    status('rngStatus', 'Losowość została zapisana.');
-  } catch (error) { status('rngStatus', error.message, true); }
+    showStatus('rngStatus', 'Losowość została zapisana.');
+  } catch (error) { showStatus('rngStatus', error.message, true); }
   finally { byId('saveRngBtn').disabled = false; }
 });
 
@@ -251,7 +253,7 @@ byId('evPosterInput').addEventListener('change', async event => {
   const version = ++posterVersion;
   posterLoading = true;
   updateEventButtons();
-  status('eventStatus', 'Przygotowywanie plakatu…');
+  showStatus('eventStatus', 'Przygotowywanie plakatu…');
   try {
     const signature = new Uint8Array(await file.slice(0, 12).arrayBuffer());
     const isGif = signature.length >= 6 && String.fromCharCode(...signature.slice(0, 6)).match(/^GIF8[79]a$/);
@@ -285,11 +287,11 @@ byId('evPosterInput').addEventListener('change', async event => {
     posterData = next;
     posterDirty = true;
     posterPreview(isGif ? 'GIF · animacja zachowana' : 'Zdjęcie · dopasowane do zegarka');
-    status('eventStatus', 'Plakat gotowy. Zapisz wydarzenie, aby wyświetlić go graczom.');
+    showStatus('eventStatus', 'Plakat gotowy. Zapisz wydarzenie, aby wyświetlić go graczom.');
   } catch (error) {
     if (version === posterVersion) {
       byId('evPosterInput').value = '';
-      status('eventStatus', error.message, true);
+      showStatus('eventStatus', error.message, true);
     }
   } finally {
     if (version === posterVersion) { posterLoading = false; updateEventButtons(); }
@@ -304,7 +306,7 @@ byId('removePosterBtn').addEventListener('click', () => {
   byId('evPosterInput').value = '';
   posterPreview();
   updateEventButtons();
-  status('eventStatus', 'Plakat zostanie usunięty po zapisaniu wydarzenia.');
+  showStatus('eventStatus', 'Plakat zostanie usunięty po zapisaniu wydarzenia.');
 });
 
 byId('eventForm').addEventListener('submit', async event => {
@@ -312,7 +314,7 @@ byId('eventForm').addEventListener('submit', async event => {
   if (posterLoading || eventSaving) return;
   eventSaving = true;
   updateEventButtons();
-  status('eventStatus', 'Zapisywanie…');
+  showStatus('eventStatus', 'Zapisywanie…');
   try {
     const payload = {
       title: byId('evTitle').value.trim(), description: byId('evDesc').value.trim(),
@@ -322,8 +324,8 @@ byId('eventForm').addEventListener('submit', async event => {
     if (posterDirty) payload.posterBase64 = posterData;
     const saved = await request('/api/admin/config', { method: 'POST', body: { event: payload } });
     renderEvent(saved.event);
-    status('eventStatus', 'Wydarzenie jest aktywne. Plakat i bonusy są gotowe dla graczy.');
-  } catch (error) { status('eventStatus', error.message, true); }
+    showStatus('eventStatus', 'Wydarzenie jest aktywne. Plakat i bonusy są gotowe dla graczy.');
+  } catch (error) { showStatus('eventStatus', error.message, true); }
   finally { eventSaving = false; updateEventButtons(); }
 });
 
@@ -331,13 +333,13 @@ byId('clearEventBtn').addEventListener('click', async () => {
   byId('clearEventBtn').disabled = true;
   eventSaving = true;
   updateEventButtons();
-  status('eventStatus', 'Wyłączanie wydarzenia…');
+  showStatus('eventStatus', 'Wyłączanie wydarzenia…');
   try {
     const saved = await request('/api/admin/config', { method: 'POST', body: { event: { clear: true } } });
     renderEvent(saved.event);
-    status('eventStatus', 'Wydarzenie zostało wyłączone.');
+    showStatus('eventStatus', 'Wydarzenie zostało wyłączone.');
   } catch (error) {
-    status('eventStatus', error.message, true);
+    showStatus('eventStatus', error.message, true);
     byId('clearEventBtn').disabled = false;
   } finally { eventSaving = false; updateEventButtons(); }
 });
@@ -388,8 +390,8 @@ function closeUser() {
   byId('userStats').replaceChildren();
   byId('historyBody').replaceChildren();
   byId('historyPageLabel').textContent = '';
-  status('userStatus', '');
-  status('historyStatus', '');
+  showStatus('userStatus', '');
+  showStatus('historyStatus', '');
   for (const row of byId('usersBody').rows) row.removeAttribute('data-selected');
 }
 
@@ -402,7 +404,7 @@ function resetUsers() {
   byId('userSearchForm').reset();
   byId('usersBody').replaceChildren();
   byId('usersPageLabel').textContent = '';
-  status('usersStatus', '');
+  showStatus('usersStatus', '');
   setUserBusy(false);
 }
 
@@ -451,7 +453,7 @@ function emptyTable(id, text) {
 
 async function loadUsers() {
   const version = ++usersVersion;
-  status('usersStatus', 'Wczytywanie użytkowników…');
+  showStatus('usersStatus', 'Wczytywanie użytkowników…');
   emptyTable('usersBody', 'Wczytywanie…');
   try {
     const params = new URLSearchParams({ search: usersSearch, page: String(usersPage), limit: '12' });
@@ -478,12 +480,12 @@ async function loadUsers() {
     if (rows.length) byId('usersBody').replaceChildren(...rows);
     else emptyTable('usersBody', usersSearch ? 'Brak użytkowników pasujących do wyszukiwania.' : 'Nie ma jeszcze kont graczy.');
     byId('usersPageLabel').textContent = 'Strona ' + usersPage + ' z ' + usersPages + ' · Konta: ' + data.total;
-    status('usersStatus', '');
+    showStatus('usersStatus', '');
     updateUserButtons();
   } catch (error) {
     if (error.stale || version !== usersVersion) return;
     emptyTable('usersBody', 'Nie udało się pobrać listy.');
-    status('usersStatus', error.message, true);
+    showStatus('usersStatus', error.message, true);
   }
 }
 
@@ -517,20 +519,20 @@ async function openUser(nick, message = '', focus = false) {
   historyPage = 1;
   byId('userDetail').hidden = true;
   byId('editPassword').value = '';
-  status('usersStatus', 'Wczytywanie profilu ' + nick + '…');
+  showStatus('usersStatus', 'Wczytywanie profilu ' + nick + '…');
   try {
     const data = await request('/api/admin/users/' + encodeURIComponent(nick));
     if (version !== detailVersion) return;
     renderProfile(data);
     for (const row of byId('usersBody').rows) row.dataset.selected = String(row.dataset.nick === nick);
-    status('usersStatus', '');
-    status('userStatus', message);
+    showStatus('usersStatus', '');
+    showStatus('userStatus', message);
     await loadHistory();
     if (focus && version === detailVersion) byId('selectedUserTitle').focus();
   } catch (error) {
     if (error.stale || version !== detailVersion) return;
     closeUser();
-    status('usersStatus', error.message, true);
+    showStatus('usersStatus', error.message, true);
   }
 }
 
@@ -539,7 +541,7 @@ const gameNames = { roulette: 'Ruletka', slots: 'Automat 777', dice: 'Kości', b
 async function loadHistory() {
   if (!selectedNick) return;
   const nick = selectedNick, version = ++historyVersion;
-  status('historyStatus', 'Wczytywanie historii…');
+  showStatus('historyStatus', 'Wczytywanie historii…');
   emptyTable('historyBody', 'Wczytywanie…');
   try {
     const data = await request('/api/admin/users/' + encodeURIComponent(nick) + '/history?page=' + historyPage + '&limit=10');
@@ -559,12 +561,12 @@ async function loadHistory() {
     if (rows.length) byId('historyBody').replaceChildren(...rows);
     else emptyTable('historyBody', 'Ten gracz nie ma jeszcze zapisanych rund.');
     byId('historyPageLabel').textContent = 'Strona ' + historyPage + ' z ' + historyPages + ' · Rundy: ' + data.total;
-    status('historyStatus', '');
+    showStatus('historyStatus', '');
     updateUserButtons();
   } catch (error) {
     if (error.stale || version !== historyVersion) return;
     emptyTable('historyBody', 'Nie udało się pobrać historii.');
-    status('historyStatus', error.message, true);
+    showStatus('historyStatus', error.message, true);
   }
 }
 
@@ -589,14 +591,14 @@ byId('userEditForm').addEventListener('submit', async event => {
   if (byId('editPassword').value) body.password = byId('editPassword').value;
   byId('editPassword').value = '';
   setUserBusy(true);
-  status('userStatus', 'Zapisywanie konta…');
+  showStatus('userStatus', 'Zapisywanie konta…');
   try {
     const data = await request('/api/admin/users/' + encodeURIComponent(nick), { method: 'PATCH', body });
     if (version !== detailVersion) return;
     await openUser(data.user.nick, data.message);
     await loadUsers();
   } catch (error) {
-    if (!error.stale && version === detailVersion) status('userStatus', error.message, true);
+    if (!error.stale && version === detailVersion) showStatus('userStatus', error.message, true);
   } finally { setUserBusy(false); }
 });
 
@@ -605,15 +607,15 @@ byId('deleteUserForm').addEventListener('submit', async event => {
   if (!selectedNick || userBusy || byId('deleteNick').value !== selectedNick) return;
   const nick = selectedNick, version = detailVersion;
   setUserBusy(true);
-  status('userStatus', 'Usuwanie konta…');
+  showStatus('userStatus', 'Usuwanie konta…');
   try {
     const data = await request('/api/admin/users/' + encodeURIComponent(nick), { method: 'DELETE', body: { confirmNick: byId('deleteNick').value } });
     if (version !== detailVersion) return;
     closeUser();
     await loadUsers();
-    if (csrfToken) status('usersStatus', data.message);
+    if (csrfToken) showStatus('usersStatus', data.message);
   } catch (error) {
-    if (!error.stale && version === detailVersion) status('userStatus', error.message, true);
+    if (!error.stale && version === detailVersion) showStatus('userStatus', error.message, true);
   } finally { setUserBusy(false); }
 });
 

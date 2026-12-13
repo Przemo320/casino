@@ -96,3 +96,23 @@ test('Device flow, legacy password migration, poll retry and session revocation'
   await api('/api/logout','POST',{},a.token);assert.equal((await api('/api/me','GET',null,a.token)).status,401);
   assert.equal((await api('/api/device/poll','POST',{deviceSecret:d.deviceSecret})).status,401);
 });
+
+test('Render ping is not cached and health reports database readiness', async () => {
+  const ping = await fetch(base + '/ping');
+  assert.equal(ping.status, 200);
+  assert.equal(ping.headers.get('cache-control'), 'no-store');
+  assert.equal(await ping.text(), 'OK');
+  const health = await api('/health');
+  assert.equal(health.json.ok, true);
+});
+
+test('both interfaces load their local assets', async () => {
+  for (const route of ['/', '/activate/']) {
+    const page = await fetch(base + route);
+    assert.equal(page.status, 200);
+    const html = await page.text();
+    for (const [, asset] of html.matchAll(/(?:src|href)="(\/[^"]+\.(?:png|css|js))"/g)) {
+      assert.equal((await fetch(base + asset)).status, 200, asset);
+    }
+  }
+});

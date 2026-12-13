@@ -7,12 +7,16 @@ test('Roulette: 37 equal outcomes; red/black 18, zero 1; refunds include stake',
     assert.equal(found,wins);
   }
 });
-test('Slots: enumerate every combination, RTP 90.4%; pair refunds stake',()=>{
+test('Slots: enumerate every combination, pair pays twice the stake',()=>{
   let sum=0;
   for(let a=0;a<5;a++)for(let b=0;b<5;b++)for(let c=0;c<5;c++){
-    const values=[a,b,c];sum+=g.start('slots',100,'',0,()=>values.shift()).payout;
+    const values=[a,b,c];
+    const count=new Set(values).size;
+    const payout=g.start('slots',100,'',0,()=>values.shift()).payout;
+    assert.equal(payout, count===1 ? [2500,1200,800,500,300][a] : count===2 ? 200 : 0);
+    sum+=payout;
   }
-  assert.equal(sum/125,90.4);
+  assert.equal(sum/125,138.4);
 });
 test('Dice: all 36 outcomes, seven never wins under/over',()=>{
   for(const [choice,count] of [['UNDER_7',15],['LUCKY_7',6],['OVER_7',15]]){
