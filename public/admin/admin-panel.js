@@ -26,6 +26,12 @@ let historyPages = 1;
 let userBusy = false;
 const MAX_GIF_BYTES = 1100000;
 
+// Starsze szablony mogą nie zawierać skrótów nawigacyjnych.
+function setOptionalHidden(id, hidden) {
+  const element = byId(id);
+  if (element) element.hidden = hidden;
+}
+
 function showStatus(id, message, error = false) {
   const element = byId(id);
   element.textContent = message;
@@ -61,9 +67,9 @@ function showLogin(message = '') {
   byId('sessionNotice').hidden = true;
   byId('adminUser').hidden = true;
   byId('logoutBtn').hidden = true;
-  byId('adminTabs').hidden = true;
-  byId('entryNav').hidden = false;
-  byId('pairFooter').hidden = true;
+  setOptionalHidden('adminTabs', true);
+  setOptionalHidden('entryNav', false);
+  setOptionalHidden('pairFooter', true);
   byId('adminPassword').value = '';
   byId('eventForm').reset();
   byId('rngForm').reset();
@@ -87,9 +93,9 @@ function showPanel(session) {
   byId('adminUser').textContent = session.username;
   byId('adminUser').hidden = false;
   byId('logoutBtn').hidden = false;
-  byId('adminTabs').hidden = false;
-  byId('entryNav').hidden = true;
-  byId('pairFooter').hidden = false;
+  setOptionalHidden('adminTabs', false);
+  setOptionalHidden('entryNav', true);
+  setOptionalHidden('pairFooter', false);
   byId('adminPassword').value = '';
   clearTimeout(sessionTimer);
   sessionTimer = setTimeout(() => showLogin('Sesja wygasła. Zaloguj się ponownie.'),
