@@ -1,9 +1,9 @@
 .activation-card form>label:first-child {margin-top:0}
 .watch-code {font-size:clamp(1.3rem,4.4vw,1.8rem);font-weight:720;letter-spacing:.12em;text-align:center}
-.modes {display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:15px;background:#111;margin:22px 0}
-.modes label {position:relative;cursor:pointer;margin:0;color:#bbb;text-align:center;padding:11px 2px;font-size:.88rem}
-.modes label:has(:checked) {background:var(--accent);color:var(--ink);border-radius:11px}
-.modes label:focus-within {outline:2px solid var(--accent);border-radius:11px}
+.modes {display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:14px;background:var(--bg);border:1px solid var(--edge);margin:22px 0;gap:4px}
+.modes label {position:relative;cursor:pointer;margin:0;color:var(--muted);text-align:center;padding:10px 2px;font-size:.88rem;font-weight:650}
+.modes label:has(:checked) {background:var(--accent);color:var(--ink);border-radius:10px}
+.modes label:focus-within {outline:2px solid var(--accent);border-radius:10px}
 .modes input {position:absolute;inset:0;opacity:0;width:100%;margin:0}
 .password-details summary:hover {color:var(--accent)}
 .password-details {font-size:.86rem;color:#c5c5c5;margin-top:17px}
